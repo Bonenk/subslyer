@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubSlayer - Kill Your Unwanted Subscriptions</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.6;
+      color: #1a1a2e;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 span {
+      color: #ffd700;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+      opacity: 0.95;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 30px 50px;
+      border-radius: 15px;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    /* CTA Button */
+    .cta-button {
+      display: inline-block;
+      background: #ffd700;
+      color: #1a1a2e;
+      padding: 20px 60px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      background: #ffed4a;
+    }
+
+    /* Features Section */
+    .features {
+      background: white;
+      padding: 80px 20px;
+      margin-top: 60px;
+      border-radius: 30px 30px 0 0;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+      color: #1a1a2e;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 30px;
+      border-radius: 15px;
+      background: #f8f9fa;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #667eea;
+    }
+
+    .feature-card p {
+      color: #666;
+      line-height: 1.8;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      background: #f8f9fa;
+      padding: 80px 20px;
+    }
+
+    .how-it-works h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 250px;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .step-number {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      background: #667eea;
+      color: white;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      font-weight: bold;
+      line-height: 60px;
+      margin-bottom: 20px;
+    }
+
+    .step h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: white;
+      padding: 80px 20px;
+    }
+
+    .testimonials h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 15px;
+      border-left: 4px solid #667eea;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .testimonial-author {
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .testimonial-savings {
+      color: #27ae60;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* Pricing */
+    .pricing {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 80px 20px;
+      color: white;
+    }
+
+    .pricing h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .pricing-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 60px;
+      opacity: 0.9;
+    }
+
+    .pricing-cards {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: white;
+      color: #1a1a2e;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      flex: 1;
+      min-width: 280px;
+      max-width: 350px;
+      position: relative;
+    }
+
+    .pricing-card.popular {
+      transform: scale(1.05);
+      border: 4px solid #ffd700;
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffd700;
+      color: #1a1a2e;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .pricing-features li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .pricing-features li:before {
+      content: '✓ ';
+      color: #27ae60;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a2e;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-links {
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      opacity: 0.8;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+    }
+
+    .security-badges {
+      margin: 20px 0;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-stats {
+        gap: 30px;
+      }
+
+      .stat-box {
+        padding: 20px 30px;
+      }
+
+      .pricing-card.popular {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Stop Wasting 💰 on Subscriptions You Forgot</h1>
+      <p>SubSlayer finds ALL your subscriptions and cancels them with one click</p>
+      
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-number">$487</div>
+          <div class="stat-label">Average Yearly Savings</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Subscriptions per User</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">2min</div>
+          <div class="stat-label">Average Setup Time</div>
+        </div>
+      </div>
+
+      <button class="cta-button" onclick="scrollToPricing()">
+        🗡️ Start Slashing Subscriptions - It's Free!
+      </button>
+
+      <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+        🔒 Bank-level security • No credit card required • Cancel anytime
+      </p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <h2>Why SubSlayer?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📧</div>
+          <h3>Auto-Scan Email</h3>
+          <p>Connect your Gmail and we'll find every subscription confirmation email you've ever received</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏦</div>
+          <h3>Bank Integration</h3>
+          <p>Link your bank account or upload statements to catch recurring charges you missed</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✉️</div>
+          <h3>1-Click Cancel</h3>
+          <p>We generate professional cancellation emails for 20+ services. Just copy, paste, send!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Track Savings</h3>
+          <p>Watch your savings grow in real-time. Share your wins and inspire others!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Privacy First</h3>
+          <p>We never sell your data. Read-only access. Delete everything anytime.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Smart Detection</h3>
+          <p>AI-powered algorithm identifies subscriptions even from tricky merchant names</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Connect Email/Bank</h3>
+          <p>Securely link your Gmail or upload bank statements</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Review Subscriptions</h3>
+          <p>See all your active subscriptions in one dashboard</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Cancel with 1 Click</h3>
+          <p>Generate cancellation emails and send them off!</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Watch Savings Grow</h3>
+          <p>Track how much money you're saving every month</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <h2>Real People, Real Savings</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"I found 8 subscriptions I completely forgot about. Cancelled 5 of them in 10 minutes. SubSlayer paid for itself 100x over!"</p>
+          <p class="testimonial-author">— Sarah M.</p>
+          <p class="testimonial-savings">💰 Saved $340/year</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The cancellation emails made it so easy. No more navigating confusing cancel buttons. Just copy, paste, done."</p>
+          <p class="testimonial-author">— Mike R.</p>
+          <p class="testimonial-savings">💰 Saved $520/year</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"I thought I had 3 subscriptions. Turns out I had 14. This was eye-opening and honestly kind of embarrassing lol"</p>
+          <p class="testimonial-author">— Jessica T.</p>
+          <p class="testimonial-savings">💰 Saved $680/year</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <h2>Simple, Transparent Pricing</h2>
+      <p class="pricing-subtitle">Choose what works for you. Both options save you money!</p>
+      
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <h3>Free</h3>
+          <div class="price">$0<span>/forever</span></div>
+          <ul class="pricing-features">
+            <li>Scan email for subscriptions</li>
+            <li>View all subscriptions</li>
+            <li>Generate cancellation emails</li>
+            <li>Basic savings tracker</li>
+            <li>Email support</li>
+          </ul>
+          <button class="cta-button" style="padding: 15px 40px; font-size: 1rem;">Get Started Free</button>
+        </div>
+
+        <div class="pricing-card popular">
+          <div class="popular-badge">MOST POPULAR</div>
+          <h3>Savings Share</h3>
+          <div class="price">25%<span>of 1st year savings</span></div>
+          <ul class="pricing-features">
+            <li>Everything in Free</li>
+            <li>Bank integration (Plaid)</li>
+            <li>Auto-cancellation reminders</li>
+            <li>Advanced savings analytics</li>
+            <li>Priority support</li>
+            <li>Export reports</li>
+          </ul>
+          <button class="cta-button" style="padding: 15px 40px; font-size: 1rem;">Start Saving Now</button>
+        </div>
+
+        <div class="pricing-card">
+          <h3>Flat Rate</h3>
+          <div class="price">$4.99<span>/month</span></div>
+          <ul class="pricing-features">
+            <li>Everything in Free</li>
+            <li>Bank integration (Plaid)</li>
+            <li>Auto-cancellation reminders</li>
+            <li>Advanced savings analytics</li>
+            <li>Priority support</li>
+            <li>Export reports</li>
+          </ul>
+          <button class="cta-button" style="padding: 15px 40px; font-size: 1rem;">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Security</a>
+        <a href="#">Contact</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="security-badges">
+        🔒 256-bit SSL Encryption • 🔐 Read-Only Access • 🛡️ GDPR Compliant
+      </div>
+      <p>&copy; 2026 SubSlayer. All rights reserved.</p>
+      <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.6;">
+        SubSlayer is not affiliated with any subscription services mentioned.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function scrollToPricing() {
+      document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Add some interactivity
+    document.querySelectorAll('.cta-button').forEach(button => {
+      button.addEventListener('click', function() {
+        // In production, this would redirect to signup
+        alert('🗡️ Welcome to SubSlayer! Beta launching soon. Join waitlist at subslyer.com');
+      });
+    });
+  </script>
+</body>
+</html>
